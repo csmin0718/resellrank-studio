@@ -97,7 +97,7 @@ footer{background:#141a24;color:#cfd6e2;padding:36px 0;font-size:13px}
 <details><summary>How fast will we see results?</summary><p>Measurement starts immediately; meaningful movement is typically reviewed at 90 days. We report dated evidence, not promises.</p></details>
 <details><summary>Do you guarantee rankings or recommendations?</summary><p>No. Anyone who guarantees that is guessing. We guarantee deliverables, measurement and reporting.</p></details>
 <details><summary>Who owns the content and reports?</summary><p>You do. Everything produced for your account belongs to you.</p></details>
-<details><summary>How does payment work?</summary><p>Choose a plan, send the order form, and we confirm scope by email before any invoice is issued.</p></details>
+<details><summary>How does payment work?</summary><p>Choose a plan and complete the order form; you will be redirected to secure Polar checkout to pay for the selected plan.</p></details>
 </section></main>
 <footer><div class="wrap"><b>ResellRank Studio</b><p>Original service site. Results vary by market and starting point; no ranking or revenue outcome is guaranteed. Prices in USD.</p></div></footer>
 
@@ -109,10 +109,10 @@ footer{background:#141a24;color:#cfd6e2;padding:36px 0;font-size:13px}
 <label>Contact name *<input required name="name"></label>
 <label>Work email *<input required type="email" name="email"></label>
 <label>Website<input name="site" placeholder="https://"></label>
-<label>Plan *<select name="plan"><option>Starter — $490/month</option><option>Agency — $990/month</option><option>Scale — $1,990/month</option></select></label>
+<label>Plan *<select name="plan"><option value="https://buy.polar.sh/polar_cl_kbWVSBl18Hibia6PYzfIEtc01iyHowqtAqrbc28DeLi">Starter — $490/month</option><option value="https://buy.polar.sh/polar_cl_AJapJrI3zXwuuk488hBDDlrQ7fZON0WwIm3s61nX0Mw">Agency — $990/month</option><option value="https://buy.polar.sh/polar_cl_9qy01hizDCFftVtgZuSS5zQ6GzBToxBt9xmOG3Y3y32">Scale — $1,990/month</option></select></label>
 <label>Memo<textarea name="memo" rows="3"></textarea></label>
-<button class="pay" style="width:100%" data-ko="신청 보내기">Send request</button>
-<p id="msg"></p><small>Card details are never entered here. We confirm scope by email before invoicing.</small></form></div></div>
+<button class="pay" style="width:100%" data-ko="안전 결제 계속하기">Continue to secure checkout</button>
+<p id="msg"></p><small>Card details are never entered here. You will be redirected to secure Polar checkout for the selected plan.</small></form></div></div>
 
 <script>
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));document.getElementById(b.dataset.open).classList.add('open')});
@@ -120,6 +120,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.m
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))});
 document.querySelectorAll('[data-detail]').forEach(c=>c.onclick=()=>{let[t,b]=c.dataset.detail.split('|');document.getElementById('d-title').textContent=t;document.getElementById('d-body').textContent=b;document.getElementById('detail').classList.add('open')});
-document.getElementById('order').onsubmit=e=>{e.preventDefault();document.getElementById('msg').textContent='Thank you. Your request was recorded in this browser; please also email us to confirm while online checkout is being connected.';};
+document.querySelectorAll('.plan [data-open="checkout"]').forEach((b,i)=>b.addEventListener('click',()=>{const s=document.querySelector('#order select[name="plan"]');if(s&&s.options[i])s.selectedIndex=i;}));
+document.getElementById('order').onsubmit=e=>{e.preventDefault();const s=e.target.querySelector('select[name="plan"]');const url=s&&s.value;if(url&&url.startsWith('https://buy.polar.sh/')){try{sessionStorage.setItem('orderRequest',JSON.stringify(Object.fromEntries(new FormData(e.target))))}catch(_){}document.getElementById('msg').textContent='Redirecting to secure Polar checkout…';window.location.href=url;}else{document.getElementById('msg').textContent='Please choose a plan to continue to secure checkout.';}};
 let ko=false;document.getElementById('lang').onclick=()=>{ko=!ko;document.querySelectorAll('[data-ko]').forEach(el=>{if(!el.dataset.en)el.dataset.en=el.textContent;el.textContent=ko?el.dataset.ko:el.dataset.en});document.documentElement.lang=ko?'ko':'en'};
 </script></body></html>
