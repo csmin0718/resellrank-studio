@@ -1,139 +1,355 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ResellRank Studio — White-label search services for agencies</title><meta name="description" content="White-label search services for agencies"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;700;900&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:#1d2430;background:#f7f3ea;line-height:1.65;overflow-x:hidden}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#06231b;line-height:1.12;margin:0 0 14px}
-h1{font-size:clamp(34px,5.2vw,60px);font-weight:800}h2{font-size:clamp(27px,3.8vw,42px);font-weight:800}h3{font-size:21px}
-p{margin:0 0 14px}.wrap{max-width:1220px;margin:auto;padding:0 22px}section{padding:58px 0}
-.eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:11px;font-weight:900;color:#0b6e4f;margin-bottom:12px}
-.utility{background:#06231b;color:#e9dfc9;font-size:12px;letter-spacing:.08em}.utility .wrap{display:flex;gap:22px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e6ddcb}
-.bar{max-width:1220px;margin:auto;display:flex;align-items:center;gap:16px;padding:14px 22px}
-.logo{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:900;color:#06231b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.logo span{color:#c9a45c}nav{margin-left:auto;display:flex;gap:18px;align-items:center}
-nav a{color:#2a3242;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.dd{position:relative;padding:8px 0}.dd .menu{display:none;position:absolute;top:100%;left:-10px;background:#fff;border:1px solid #e6ddcb;border-top:3px solid #c9a45c;border-radius:0 0 16px 16px;padding:10px;min-width:230px;box-shadow:0 22px 44px rgba(0,0,0,.16)}
-.dd:hover .menu,.dd:focus-within .menu{display:block}.menu a{display:block;padding:9px 10px;border-radius:8px;text-transform:none;letter-spacing:0;font-size:14px}
-.menu a:hover{background:#f7f3ea}.pay,.lang,.ghost{border:0;cursor:pointer;font-weight:900;border-radius:999px;padding:12px 20px;font:inherit}
-.pay{background:linear-gradient(135deg,#c9a45c,#a9823f);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
-.ghost{background:#fff;color:#06231b;border:1px solid #d8cdb2}.lang{background:#efe9da;color:#06231b;padding:10px 14px}
-.burger{display:none;background:#06231b;color:#fff;border:0;border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer}
-.mnav{display:none;background:#fff;border-top:1px solid #e6ddcb;padding:12px 22px}.mnav.open{display:block}
-.mnav a{display:block;padding:11px 4px;color:#06231b;text-decoration:none;font-weight:800;border-bottom:1px solid #f0e9d8}
-.hero{padding:64px 0 44px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
-.hero.center{text-align:center}.hero.center .lead{max-width:820px;margin:0 auto 22px}
-.lead{font-size:18px;color:#465064}.hero img,.sideimg{width:100%;height:440px;object-fit:cover;border-radius:8px;border:6px solid #fff;outline:1px solid #c9a45c;box-shadow:0 28px 60px rgba(0,0,0,.2);animation:drift 16s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.01) translateX(-5px)}to{transform:scale(1.06) translateX(5px)}}
-@media(prefers-reduced-motion:reduce){.hero img,.sideimg{animation:none}}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.pill{background:#fff;border:1px solid #ddd2b8;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;color:#06231b}
-.pill b{color:#0b6e4f}.checks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0}
-.checks span{background:#fff;border:1px solid #e6ddcb;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card,.plan{background:#fff;border:1px solid #e6ddcb;border-top:4px solid #c9a45c;border-radius:10px;padding:26px;box-shadow:0 14px 34px rgba(30,25,10,.07)}
-.card{cursor:pointer;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(30,25,10,.13)}
-.meta{margin-top:14px;font-weight:900;color:#0b6e4f}.tag{display:inline-block;background:#f7f3ea;border:1px solid #ddd2b8;color:#06231b;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
-.band{background:#06231b;color:#efe7d5}.band h2,.band h3{color:#fff}.band .eyebrow{color:#c9a45c}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.stat{background:#fff;border:1px solid #e6ddcb;border-radius:10px;padding:24px}
-.stat b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:40px;color:#0b6e4f;line-height:1}
-.plan{position:relative;display:flex;flex-direction:column}.plan.mid{background:#06231b;color:#f2ead8;transform:translateY(-8px)}
-.plan.mid h3{color:#fff}.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#c9a45c;color:#fff;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
-.big{font-family:"Playfair Display",Georgia,serif;font-size:46px;font-weight:900;color:#06231b}.plan.mid .big{color:#fff}
-.plan ul{padding-left:18px;margin:14px 0 22px}.plan li{margin:7px 0}.plan .pay{margin-top:auto;width:100%}
-.tscroll{overflow-x:auto;background:#fff;border:1px solid #e6ddcb;border-radius:10px}
-table{width:100%;min-width:620px;border-collapse:collapse}th,td{padding:15px 16px;border-bottom:1px solid #eee4cf;text-align:left;vertical-align:top}
-th{background:#06231b;color:#fff;letter-spacing:.05em}details{background:#fff;border:1px solid #e6ddcb;border-radius:10px;padding:17px 20px;margin:10px 0}
-summary{font-weight:900;cursor:pointer;color:#06231b}.quote{font-family:"Playfair Display",Georgia,serif;font-size:clamp(22px,3vw,32px);line-height:1.35;color:#06231b}
-.rowline{display:grid;grid-template-columns:70px 1fr 1.2fr;gap:22px;padding:26px 0;border-bottom:1px solid #e0d5ba;align-items:start}
-.num{font-family:"Playfair Display",Georgia,serif;font-size:44px;color:#c9a45c;font-weight:900;line-height:1}
-.marquee{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.marquee span{font-family:"Playfair Display",Georgia,serif;font-size:19px;color:#7a6a45;background:#fff;border:1px solid #e6ddcb;padding:10px 18px;border-radius:999px}
-.modal{display:none;position:fixed;inset:0;background:rgba(8,10,18,.62);z-index:60;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}.box{background:#fff;border-radius:14px;border-top:5px solid #c9a45c;width:min(560px,calc(100vw - 24px));max-height:92vh;overflow:auto;padding:30px}
-.close{float:right;border:0;background:#efe9da;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:19px}
-label{font-weight:800;font-size:13px;color:#06231b}input,select,textarea{width:100%;padding:12px;border:1px solid #cfc4a8;border-radius:10px;margin:6px 0 14px;font:inherit;background:#fff}
-footer{background:#06231b;color:#d9d0ba;padding:56px 0 34px}.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
-footer h4{color:#fff;letter-spacing:.14em;text-transform:uppercase;font-size:12px}footer a{display:block;color:#d9d0ba;text-decoration:none;margin:8px 0}
-.small{font-size:13px;color:#6a7282}.band .small{color:#cbbfa2}
-@media(max-width:900px){nav{display:none}.burger{display:block;margin-left:auto}.hero-grid,.grid,.grid2,.grid4,.stats,.fgrid{grid-template-columns:1fr}
-.hero img,.sideimg{height:290px}.plan.mid{transform:none}.rowline{grid-template-columns:1fr}.utility .wrap{flex-direction:column;gap:2px}
-.bar{gap:8px;padding:12px 14px}.logo{font-size:19px}.pay{padding:10px 13px}.lang{padding:9px 10px}}
-</style></head><body><div class="utility"><div class="wrap"><span data-ko="신규 고객 접수 중">Private client intake now open</span><span data-ko="가격 USD · Polar 안전 결제">Prices in USD · Secure checkout via Polar</span></div></div><header><div class="bar"><div class="logo">ResellRank<span>.</span></div><nav><span class="dd"><a href="#services" data-ko="서비스 ▾">Services ▾</a><span class="menu"><a href="#services" data-ko="링크 빌딩">Link Building</a><a href="#services" data-ko="디지털 PR">Digital PR</a><a href="#services" data-ko="답변 노출">Answer Visibility</a><a href="#services" data-ko="로컬 검색">Local Search</a><a href="#services" data-ko="콘텐츠 작성">Content Writing</a><a href="#services" data-ko="전체 서비스">All services</a></span></span><a href="#reseller" data-ko="재판매">Reseller</a><a href="#guide" data-ko="주문 방법">How ordering works</a><span class="dd"><a href="#pricing" data-ko="요금 ▾">Pricing ▾</a><span class="menu"><a href="#compare" data-ko="플랜 비교">Compare plans</a><a href="#faq" data-ko="결제 FAQ">Billing FAQ</a></span></span><a href="#faq" data-ko="자주 묻는 질문">FAQ</a></nav><button class="burger" id="burger" aria-expanded="false" aria-label="Menu">☰</button><button class="lang" id="lang">ENG | KOR</button><button class="pay" data-open="checkout" data-ko="시작하기">Get Started</button></div><div class="mnav" id="mnav"><a href="#services" data-ko="서비스">Services</a><a href="#reseller" data-ko="재판매">Reseller</a><a href="#guide" data-ko="주문 방법">How ordering works</a><a href="#pricing" data-ko="요금">Pricing</a><a href="#compare" data-ko="플랜 비교">Compare plans</a><a href="#faq" data-ko="자주 묻는 질문">FAQ</a></div></header><main>
-<div class="wrap"><div class="hero"><div class="hero-grid"><div>
-<div class="eyebrow" data-ko="화이트라벨 검색 서비스">White-label search services</div>
-<h1 data-ko="에이전시와 팀을 위한 검색 서비스">Search services for agencies & teams</h1>
-<p class="lead" data-ko="재판매 가능한 전체 서비스 카탈로그입니다. 링크 빌딩, 디지털 PR, 답변 노출, 로컬 검색, 콘텐츠까지 고정 가격과 명확한 납품 기간을 제시합니다.">A complete catalog of resale-ready services — link building, digital PR, answer visibility, local search and content — each with a fixed price and a clear delivery timeline.</p>
-<div class="pills"><span class="pill" data-ko="링크 빌딩">Link Building</span><span class="pill" data-ko="디지털 PR">Digital PR</span><span class="pill" data-ko="답변 노출">Answer Visibility</span><span class="pill" data-ko="로컬 검색">Local Search</span><span class="pill" data-ko="콘텐츠 작성">Content Writing</span></div>
-<button class="pay" data-scroll="services" data-ko="카탈로그 보기">Browse the catalog</button>
-<button class="ghost" data-scroll="pricing" data-ko="재판매 플랜">Reseller plans</button>
-</div><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1600&auto=format&fit=crop" alt="Agency team planning"></div></div></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResellRank Studio — White-label search services for agencies</title>
+<meta name="description" content="Resale-ready white-label search services with fixed prices and clear delivery timelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#111;background:#fff;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+section[id],div[id]{scroll-margin-top:90px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}section{padding:72px 0}
+h1,h2,h3,h4{margin:0 0 14px;line-height:1.08;letter-spacing:-.02em;color:#0a0a0a}
+h1{font-size:clamp(40px,5.4vw,68px);font-weight:900}h2{font-size:clamp(30px,3.6vw,44px);font-weight:900}h3{font-size:20px;font-weight:800}
+p{margin:0 0 14px}.lead{font-size:19px;color:#444;max-width:620px}.sub{color:#555;max-width:720px;font-size:17px}
+.eyebrow{display:inline-block;background:#fff1e8;color:#e64a00;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ececec}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:0 24px;height:72px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-.03em;color:#0a0a0a;text-decoration:none;white-space:nowrap}
+.logo i{font-style:normal;color:#ff5a00}.logo small{display:block;font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#888;line-height:1}
+nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+nav>a,.dd>button{color:#111;text-decoration:none;font-weight:700;font-size:15px;background:none;border:0;cursor:pointer;font-family:inherit;padding:8px 0}
+nav>a:hover,.dd>button:hover{color:#ff5a00}
+.dd{position:relative}.menu{display:none;position:absolute;top:calc(100% + 10px);left:-14px;background:#fff;border:1px solid #ececec;border-radius:16px;padding:10px;min-width:240px;box-shadow:0 24px 50px rgba(0,0,0,.14);z-index:60}
+.dd.open .menu{display:block}.menu a{display:block;padding:10px 12px;border-radius:10px;color:#111;text-decoration:none;font-weight:600;font-size:15px}
+.menu a:hover{background:#fff4ec;color:#e64a00}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;border-radius:999px;padding:14px 28px;text-decoration:none;transition:.15s}
+.btn-black{background:#0a0a0a;color:#fff}.btn-black:hover{background:#ff5a00}
+.btn-orange{background:#ff5a00;color:#fff}.btn-orange:hover{background:#0a0a0a}
+.btn-ghost{background:#fff;color:#0a0a0a;border:2px solid #0a0a0a}.btn-ghost:hover{border-color:#ff5a00;color:#ff5a00}
+.btn-sm{padding:10px 20px;font-size:14px}
+.lang{background:#f4f4f4;color:#111;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:10px 16px;white-space:nowrap}
+.burger{display:none;background:#0a0a0a;color:#fff;border:0;border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer;margin-left:auto}
+.mnav{display:none;background:#fff;border-top:1px solid #ececec;padding:10px 24px 18px}.mnav.open{display:block}
+.mnav a{display:block;padding:13px 2px;color:#111;text-decoration:none;font-weight:800;font-size:17px;border-bottom:1px solid #f2f2f2}
+/* hero */
+.hero{padding:76px 0 56px;background:linear-gradient(180deg,#fff 0%,#fff8f3 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 22px}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:700;font-size:14px;color:#333}
+.hero-points span::before{content:"✓ ";color:#ff5a00;font-weight:900}
+.hero img{width:100%;height:460px;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.16)}
+/* category pills */
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 34px}
+.pill{border:2px solid #e6e6e6;background:#fff;color:#111;font-family:inherit;font-weight:800;font-size:15px;border-radius:999px;padding:11px 22px;cursor:pointer;transition:.15s}
+.pill:hover{border-color:#0a0a0a}.pill.active{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid #e9e9e9;border-radius:20px;padding:30px;cursor:pointer;transition:.18s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.1);border-color:#ffd9c4}
+.icon{width:56px;height:56px;border-radius:16px;background:#fff1e8;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.icon svg{width:28px;height:28px;stroke:#ff5a00;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:#555;font-size:15px}
+.card .meta{margin-top:auto;padding-top:16px;border-top:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-weight:900;font-size:17px}.price small{display:block;font-weight:600;color:#888;font-size:13px}
+.hidden-card{display:none}
+/* stats band */
+.band{background:#0a0a0a;color:#fff;border-radius:28px;padding:52px 44px}
+.band h2{color:#fff}.band .sub{color:#c9c9c9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:36px}
+.stat b{display:block;font-size:44px;font-weight:900;letter-spacing:-.02em;color:#ff7a29;line-height:1.05}
+.stat span{color:#d6d6d6;font-weight:600;font-size:15px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.step{background:#fafafa;border:1px solid #eee;border-radius:20px;padding:32px}
+.step .num{width:52px;height:52px;border-radius:50%;background:#ff5a00;color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.step p{color:#555}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px;align-items:stretch}
+.plan{background:#fff;border:2px solid #e9e9e9;border-radius:24px;padding:36px 32px;display:flex;flex-direction:column;position:relative}
+.plan.mid{background:#0a0a0a;color:#fff;border-color:#0a0a0a;transform:translateY(-10px);box-shadow:0 30px 60px rgba(0,0,0,.22)}
+.plan.mid h3{color:#fff}
+.badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#ff5a00;color:#fff;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:999px;white-space:nowrap}
+.big{font-size:52px;font-weight:900;letter-spacing:-.03em;line-height:1}.big small{font-size:16px;font-weight:700;color:#888}
+.plan.mid .big small{color:#bbb}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px}.plan li{padding:8px 0 8px 28px;position:relative;font-weight:600}
+.plan li::before{content:"✓";position:absolute;left:0;color:#ff5a00;font-weight:900}
+.plan .btn{margin-top:auto;width:100%}
+/* table / faq */
+.tscroll{overflow-x:auto;border:1px solid #e9e9e9;border-radius:20px;margin-top:20px}
+table{width:100%;min-width:640px;border-collapse:collapse;background:#fff}
+th,td{padding:16px 20px;border-bottom:1px solid #f0f0f0;text-align:left}
+th{background:#0a0a0a;color:#fff;font-weight:800}tr:last-child td{border-bottom:0}
+details{background:#fff;border:1px solid #e9e9e9;border-radius:16px;padding:20px 24px;margin:12px 0}
+summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:#ff5a00;font-size:22px;font-weight:900}
+details[open] summary::after{content:"–"}details p{color:#555;margin-top:12px}
+/* cta strip */
+.cta{background:#ff5a00;border-radius:28px;padding:52px 44px;color:#fff;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta h2{color:#fff;margin:0}.cta p{color:#ffe4d3;margin:8px 0 0}
+/* footer */
+footer{background:#0a0a0a;color:#cfcfcf;padding:68px 0 36px;margin-top:20px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:34px}
+footer .logo{color:#fff}footer h4{color:#fff;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+footer a{display:block;color:#cfcfcf;text-decoration:none;margin:10px 0;font-weight:600}footer a:hover{color:#ff7a29}
+.small{font-size:13px;color:#9a9a9a}.fbot{border-top:1px solid #262626;margin-top:44px;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+/* modals */
+.modal{display:none;position:fixed;inset:0;background:rgba(10,10,10,.55);z-index:80;padding:18px}
+.modal.open{display:flex}
+#detail{align-items:center;justify-content:center}
+#checkout{align-items:flex-start;justify-content:flex-end;padding:84px 18px 18px}
+.box{background:#fff;border-radius:24px;width:min(540px,calc(100vw - 24px));max-height:calc(100vh - 110px);overflow:auto;padding:34px;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.3)}
+#checkout .box{width:min(450px,calc(100vw - 24px))}
+.close{position:absolute;top:16px;right:16px;border:0;background:#f2f2f2;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:18px;font-weight:800}
+label{font-weight:800;font-size:13px;display:block;margin-top:4px}
+input,select,textarea{width:100%;padding:13px 14px;border:2px solid #e6e6e6;border-radius:12px;margin:6px 0 14px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#ff5a00}
+@media(max-width:1020px){.grid,.steps,.plans{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:880px){nav{display:none}.burger{display:block}.bar{gap:12px;padding:0 16px}.bar .btn{display:none}
+.hero{padding:48px 0 40px}.hero-grid{grid-template-columns:1fr;gap:34px}.hero img{height:300px}
+section{padding:52px 0}.band,.cta{padding:38px 26px}}
+@media(max-width:620px){.grid,.steps,.plans,.stats{grid-template-columns:1fr}.plan.mid{transform:none}.fgrid{grid-template-columns:1fr 1fr}
+.logo{font-size:20px}.lang{padding:9px 12px}#checkout{padding:78px 10px 10px}.box{padding:28px 22px}}
+</style></head><body>
+<header><div class="bar">
+<a class="logo" href="#top">ResellRank<i>.</i><small>Studio</small></a>
+<nav>
+<span class="dd"><button type="button" class="dd-btn" aria-expanded="false" data-ko="서비스 ▾">Services ▾</button><span class="menu">
+<a href="#services" data-ko="링크 빌딩">Link Building</a><a href="#services" data-ko="디지털 PR">Digital PR</a><a href="#services" data-ko="답변 노출">Answer Visibility</a><a href="#services" data-ko="로컬 검색">Local Search</a><a href="#services" data-ko="콘텐츠 작성">Content Writing</a><a href="#services" data-ko="전체 서비스 보기">View all services</a></span></span>
+<a href="#reseller" data-ko="재판매">Reseller</a>
+<a href="#guide" data-ko="주문 방법">How it works</a>
+<span class="dd"><button type="button" class="dd-btn" aria-expanded="false" data-ko="요금 ▾">Pricing ▾</button><span class="menu">
+<a href="#pricing" data-ko="월 플랜">Monthly plans</a><a href="#compare" data-ko="플랜 비교">Compare plans</a><a href="#faq" data-ko="결제 FAQ">Billing FAQ</a></span></span>
+<a href="#faq" data-ko="자주 묻는 질문">FAQ</a>
+</nav>
+<button class="burger" id="burger" aria-expanded="false" aria-label="Menu">☰</button>
+<button class="lang" id="lang" type="button">ENG | KOR</button>
+<button class="btn btn-black btn-sm" type="button" data-open="checkout" data-ko="시작하기">Get Started</button>
+</div>
+<div class="mnav" id="mnav">
+<a href="#services" data-ko="서비스">Services</a><a href="#reseller" data-ko="재판매">Reseller</a><a href="#guide" data-ko="주문 방법">How it works</a><a href="#pricing" data-ko="요금">Pricing</a><a href="#compare" data-ko="플랜 비교">Compare plans</a><a href="#faq" data-ko="자주 묻는 질문">FAQ</a>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap"><div class="hero-grid"><div>
+<span class="eyebrow" data-ko="화이트라벨 검색 서비스">White-label search services</span>
+<h1 data-ko="에이전시와 팀을 위한 검색 서비스.">Search services for agencies &amp; teams.</h1>
+<p class="lead" data-ko="재판매를 전제로 설계한 전체 서비스 카탈로그입니다. 링크 빌딩, 디지털 PR, 답변 노출, 로컬 검색, 콘텐츠까지 — 모든 카드에 고정 가격과 납품 기간이 표시됩니다.">A full catalog built to be resold — link building, digital PR, answer visibility, local search and content, with a fixed price and delivery timeline on every card.</p>
+<div class="hero-cta">
+<button class="btn btn-orange" type="button" data-scroll="services" data-ko="서비스 둘러보기">Browse services</button>
+<button class="btn btn-ghost" type="button" data-scroll="pricing" data-ko="재판매 요금 보기">See reseller pricing</button>
+</div>
+<div class="hero-points"><span data-ko="100% 화이트라벨 보고서">100% white-label reports</span><span data-ko="고정 도매가">Fixed wholesale prices</span><span data-ko="게시 전 승인">Approve before publish</span></div>
+</div>
+<img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600&auto=format&fit=crop" alt="Agency team collaborating around a table">
+</div></div></div>
+
 <section id="services"><div class="wrap">
-<div class="eyebrow" data-ko="서비스 카탈로그">Service catalog</div>
-<h2 data-ko="모든 서비스에 가격과 기간을">Every service, priced and timed</h2>
-<p data-ko="각 카드에 시작 가격과 납품 기간이 표시되어 고객 마감 약속이 쉬워집니다. 카드를 클릭하면 자세한 설명이 열립니다.">Each card shows its starting price and delivery window, so you can promise client deadlines with confidence. Click any card for the full detail.</p>
-<div class="grid"><article class="card" tabindex="0" data-dt="Editorial Link Placements" data-dtk="에디토리얼 링크 배치" data-db="Relevant publications screened for real readership, matched to the pages your clients need to move." data-dbk="실제 독자가 있는 관련 매체를 선별해 고객이 키워야 할 페이지에 맞춥니다."><h3 data-ko="에디토리얼 링크 배치">Editorial Link Placements</h3><p data-ko="실제 독자가 있는 관련 매체를 선별해 고객이 키워야 할 페이지에 맞춥니다.">Relevant publications screened for real readership, matched to the pages your clients need to move.</p><div class="meta" data-ko="링크당 $79부터 · 14–30일">From $79 / link · 14–30 days</div></article><article class="card" tabindex="0" data-dt="Digital PR Campaigns" data-dtk="디지털 PR 캠페인" data-db="Story-led outreach that earns coverage, mentions and authority in one coordinated push." data-dbk="스토리 중심 아웃리치로 보도·언급·권위를 한 번에 확보합니다."><h3 data-ko="디지털 PR 캠페인">Digital PR Campaigns</h3><p data-ko="스토리 중심 아웃리치로 보도·언급·권위를 한 번에 확보합니다.">Story-led outreach that earns coverage, mentions and authority in one coordinated push.</p><div class="meta" data-ko="캠페인당 $499부터 · 30–90일">From $499 / campaign · 30–90 days</div></article><article class="card" tabindex="0" data-dt="Answer Visibility" data-dtk="답변 노출" data-db="Citation tracking and content fixes so assistants can find, trust and recommend your clients." data-dbk="어시스턴트가 고객을 찾고 신뢰하고 추천하도록 인용 추적과 콘텐츠를 개선합니다."><h3 data-ko="답변 노출">Answer Visibility</h3><p data-ko="어시스턴트가 고객을 찾고 신뢰하고 추천하도록 인용 추적과 콘텐츠를 개선합니다.">Citation tracking and content fixes so assistants can find, trust and recommend your clients.</p><div class="meta" data-ko="월 $299부터">From $299 / month</div></article><article class="card" tabindex="0" data-dt="Local Citations" data-dtk="로컬 인용" data-db="Directory listings and profile cleanup for single and multi-location brands." data-dbk="단일·다중 지점 브랜드의 디렉터리 등록과 프로필 정리를 합니다."><h3 data-ko="로컬 인용">Local Citations</h3><p data-ko="단일·다중 지점 브랜드의 디렉터리 등록과 프로필 정리를 합니다.">Directory listings and profile cleanup for single and multi-location brands.</p><div class="meta" data-ko="지점당 $199부터 · 14일">From $199 / location · 14 days</div></article><article class="card" tabindex="0" data-dt="Content Writing" data-dtk="콘텐츠 작성" data-db="Briefed, edited and ready-to-publish articles written to your client tone of voice." data-dbk="브리프와 편집을 거쳐 고객 톤에 맞게 바로 게시할 수 있는 글을 씁니다."><h3 data-ko="콘텐츠 작성">Content Writing</h3><p data-ko="브리프와 편집을 거쳐 고객 톤에 맞게 바로 게시할 수 있는 글을 씁니다.">Briefed, edited and ready-to-publish articles written to your client tone of voice.</p><div class="meta" data-ko="글당 $89부터 · 2–5일">From $89 / article · 2–5 days</div></article><article class="card" tabindex="0" data-dt="White-label Reports" data-dtk="화이트라벨 보고서" data-db="Client-ready reporting under your brand only. Your clients never see our name." data-dbk="고객 브랜드만 표시되는 보고서입니다. 고객은 저희 이름을 보지 않습니다."><h3 data-ko="화이트라벨 보고서">White-label Reports</h3><p data-ko="고객 브랜드만 표시되는 보고서입니다. 고객은 저희 이름을 보지 않습니다.">Client-ready reporting under your brand only. Your clients never see our name.</p><div class="meta" data-ko="모든 주문에 포함">Included with every order</div></article></div></div></section>
-<section class="band" id="reseller"><div class="wrap">
-<div class="eyebrow" data-ko="재판매자를 위해">Built for resellers</div>
-<h2 data-ko="앞에는 고객 브랜드, 뒤에는 저희 팀">Your brand in front. Our team behind it.</h2>
-<p data-ko="고객 이름으로 주문하고 모든 배치를 승인하며, 로고만 표시된 보고서를 전달하세요. 도매가는 주문마다 건강한 마진이 남도록 설계됐습니다.">Order under your own name, approve every placement, and forward reports that carry only your logo. Wholesale pricing is designed to leave healthy margin on every order.</p>
-<div class="stats">
-<div class="stat"><b>2–90</b><p data-ko="서비스별 납품 기간(일)">day delivery windows, shown per service</p></div>
-<div class="stat"><b>100%</b><p data-ko="화이트라벨 보고서">white-label reporting</p></div>
-<div class="stat"><b>5</b><p data-ko="하나의 카탈로그에 5개 카테고리">service categories in one catalog</p></div>
-<div class="stat"><b>Fixed</b><p data-ko="고정 도매가, 예상 밖 비용 없음">wholesale prices, no surprises</p></div>
+<span class="eyebrow" data-ko="서비스 카탈로그">Service catalog</span>
+<h2 data-ko="필요한 서비스를 고르고, 그대로 재판매하세요.">Pick a service. Resell it as your own.</h2>
+<p class="sub" data-ko="카테고리를 눌러 좁혀 보고, 카드를 클릭하면 자세한 설명이 열립니다. 가격과 기간을 먼저 확인하고 고객 마감 약속을 정하세요.">Filter by category, then click any card for the full detail. Price and timeline come first, so client deadlines are easy to promise.</p>
+<div class="pills" id="pills">
+<button class="pill active" type="button" data-filter="all" data-ko="전체">All services</button>
+<button class="pill" type="button" data-filter="links" data-ko="링크 빌딩">Link Building</button>
+<button class="pill" type="button" data-filter="pr" data-ko="디지털 PR">Digital PR</button>
+<button class="pill" type="button" data-filter="answer" data-ko="답변 노출">Answer Visibility</button>
+<button class="pill" type="button" data-filter="local" data-ko="로컬 검색">Local Search</button>
+<button class="pill" type="button" data-filter="content" data-ko="콘텐츠 작성">Content Writing</button>
+</div>
+<div class="grid" id="cards">
+<article class="card" tabindex="0" data-cat="links" data-dt="Editorial Link Placements" data-dtk="에디토리얼 링크 배치" data-db="We screen relevant publications for real readership and topical fit, share the target list for your approval, then place contextual links to the pages your clients need to move. Every placement is reported with the live URL." data-dbk="실제 독자와 주제 적합도를 기준으로 관련 매체를 선별하고, 대상 목록을 먼저 승인받은 뒤 고객이 키워야 할 페이지로 문맥 링크를 배치합니다. 모든 배치는 실제 URL과 함께 보고됩니다.">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/></svg></div>
+<h3 data-ko="에디토리얼 링크 배치">Editorial Link Placements</h3>
+<p data-ko="실제 독자가 있는 관련 매체를 선별해, 고객이 키워야 할 페이지에 문맥 링크를 배치합니다.">Contextual links on relevant publications with real readership, matched to the pages your clients need to move.</p>
+<div class="meta"><span class="price"><span data-ko="링크당 $79부터">$79</span><small data-ko="14–30일 납품">per link · 14–30 days</small></span><button class="btn btn-black btn-sm" type="button" data-order data-ko="주문하기">Order</button></div></article>
+
+<article class="card" tabindex="0" data-cat="links" data-dt="Authority Guest Posts" data-dtk="권위 게스트 포스트" data-db="Full articles written to the host site's standards, with your client's link placed naturally inside genuinely useful content. Drafts are shared before submission so tone and claims stay under your control." data-dbk="게재 매체의 기준에 맞춘 전체 글을 작성하고, 유용한 콘텐츠 안에 고객 링크를 자연스럽게 배치합니다. 제출 전 초안을 공유해 톤과 표현을 직접 확인할 수 있습니다.">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+<h3 data-ko="권위 게스트 포스트">Authority Guest Posts</h3>
+<p data-ko="매체 기준에 맞춘 전체 글을 쓰고, 유용한 콘텐츠 안에 링크를 자연스럽게 넣습니다.">Full articles written to host-site standards, with links placed naturally inside useful content.</p>
+<div class="meta"><span class="price"><span data-ko="글당 $129부터">$129</span><small data-ko="10–21일 납품">per post · 10–21 days</small></span><button class="btn btn-black btn-sm" type="button" data-order data-ko="주문하기">Order</button></div></article>
+
+<article class="card" tabindex="0" data-cat="pr" data-dt="Digital PR Campaigns" data-dtk="디지털 PR 캠페인" data-db="A story-led campaign built around data, expert comment or a genuine news angle. We handle the angle, the assets and the outreach, and report every piece of coverage with links and mentions." data-dbk="데이터, 전문가 코멘트, 실제 뉴스 각도를 중심으로 한 스토리 캠페인입니다. 각도·자료·아웃리치를 모두 맡고, 모든 보도와 링크·언급을 보고합니다.">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="m3 11 18-7-4 16-5-6-9-3Z"/><path d="M12 14v7"/></svg></div>
+<h3 data-ko="디지털 PR 캠페인">Digital PR Campaigns</h3>
+<p data-ko="스토리 중심 아웃리치로 보도, 언급, 권위를 한 번의 캠페인으로 확보합니다.">Story-led outreach that earns coverage, mentions and authority in one coordinated push.</p>
+<div class="meta"><span class="price"><span data-ko="캠페인당 $499부터">$499</span><small data-ko="30–90일 납품">per campaign · 30–90 days</small></span><button class="btn btn-black btn-sm" type="button" data-order data-ko="주문하기">Order</button></div></article>
+
+<article class="card" tabindex="0" data-cat="answer" data-dt="Answer Visibility" data-dtk="답변 노출" data-db="We track how AI assistants cite your clients across key prompts, fix the content and structure gaps that keep them out of answers, and report citation share month by month." data-dbk="주요 질문에서 AI 어시스턴트가 고객을 어떻게 인용하는지 추적하고, 답변에 들지 못하는 콘텐츠·구조 문제를 고치며, 인용 점유율을 매달 보고합니다.">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div>
+<h3 data-ko="답변 노출">Answer Visibility</h3>
+<p data-ko="어시스턴트가 고객을 찾고 신뢰하고 추천하도록 인용 추적과 콘텐츠 개선을 합니다.">Citation tracking and content fixes so assistants can find, trust and recommend your clients.</p>
+<div class="meta"><span class="price"><span data-ko="월 $299부터">$299</span><small data-ko="월 단위 진행">per month · ongoing</small></span><button class="btn btn-black btn-sm" type="button" data-order data-ko="주문하기">Order</button></div></article>
+
+<article class="card" tabindex="0" data-cat="local" data-dt="Local Citations &amp; Profiles" data-dtk="로컬 인용·프로필" data-db="Directory listings, profile cleanup and consistent name-address-phone data for single and multi-location brands, reported location by location." data-dbk="단일·다중 지점 브랜드의 디렉터리 등록, 프로필 정리, 상호·주소·전화 일관성을 지점별로 보고합니다.">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+<h3 data-ko="로컬 인용·프로필">Local Citations &amp; Profiles</h3>
+<p data-ko="단일·다중 지점 브랜드의 디렉터리 등록과 프로필을 깔끔하게 정리합니다.">Directory listings and profile cleanup for single and multi-location brands.</p>
+<div class="meta"><span class="price"><span data-ko="지점당 $199부터">$199</span><small data-ko="14일 납품">per location · 14 days</small></span><button class="btn btn-black btn-sm" type="button" data-order data-ko="주문하기">Order</button></div></article>
+
+<article class="card" tabindex="0" data-cat="content" data-dt="Content Writing" data-dtk="콘텐츠 작성" data-db="Briefed, researched and edited articles written to your client's tone of voice, delivered ready to publish with headings, internal-link suggestions and meta copy included." data-dbk="브리프·조사·편집을 거쳐 고객 톤에 맞게 작성하고, 제목 구조·내부 링크 제안·메타 문구까지 포함해 바로 게시할 수 있게 납품합니다.">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+<h3 data-ko="콘텐츠 작성">Content Writing</h3>
+<p data-ko="브리프와 편집을 거쳐 고객 톤에 맞게, 바로 게시할 수 있는 글을 씁니다.">Briefed, edited, ready-to-publish articles written to your client's tone of voice.</p>
+<div class="meta"><span class="price"><span data-ko="글당 $89부터">$89</span><small data-ko="2–5일 납품">per article · 2–5 days</small></span><button class="btn btn-black btn-sm" type="button" data-order data-ko="주문하기">Order</button></div></article>
+
+<article class="card" tabindex="0" data-cat="content" data-dt="Content Refresh" data-dtk="콘텐츠 리프레시" data-db="Existing pages updated with fresh data, stronger structure and current search intent, so rankings your clients already earned stop slipping." data-dbk="기존 페이지에 최신 데이터, 더 강한 구조, 현재 검색 의도를 반영해 이미 얻은 순위가 밀리지 않게 합니다.">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div>
+<h3 data-ko="콘텐츠 리프레시">Content Refresh</h3>
+<p data-ko="기존 페이지를 최신 데이터와 구조로 업데이트해 순위 하락을 막습니다.">Existing pages updated with fresh data and structure so earned rankings stop slipping.</p>
+<div class="meta"><span class="price"><span data-ko="페이지당 $69부터">$69</span><small data-ko="3–7일 납품">per page · 3–7 days</small></span><button class="btn btn-black btn-sm" type="button" data-order data-ko="주문하기">Order</button></div></article>
+
+<article class="card" tabindex="0" data-cat="pr" data-dt="Expert Commentary" data-dtk="전문가 코멘트" data-db="Journalist requests matched to your client's expertise, with quotable comment drafted, approved by you, and placed under their name." data-dbk="기자 요청을 고객 전문 분야에 맞추고, 인용 가능한 코멘트를 작성해 승인을 받은 뒤 고객 이름으로 게재합니다.">
+<div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+<h3 data-ko="전문가 코멘트">Expert Commentary</h3>
+<p data-ko="기자 요청에 맞춘 인용 코멘트를 작성해 고객 이름으로 게재합니다.">Journalist requests matched to your client's expertise, quoted under their name.</p>
+<div class="meta"><span class="price"><span data-ko="건당 $249부터">$249</span><small data-ko="14–45일 납품">per placement · 14–45 days</small></span><button class="btn btn-black btn-sm" type="button" data-order data-ko="주문하기">Order</button></div></article>
+
+<article class="card" tabindex="0" data-cat="answer" data-dt="White-label Reports" data-dtk="화이트라벨 보고서" data-db="Client-ready reporting under your brand only — progress, live URLs and next steps, formatted so you can forward it as-is. Your clients never see our name." data-dbk="고객 브랜드만 표시되는 보고서로, 진행 상황·실제 URL·다음 단계를 그대로 전달할 수 있게 정리합니다. 고객은 저희 이름을 보지 않습니다.">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+<h3 data-ko="화이트라벨 보고서">White-label Reports</h3>
+<p data-ko="고객 브랜드만 표시되는 보고서입니다. 고객은 저희 이름을 보지 않습니다.">Client-ready reporting under your brand only. Your clients never see our name.</p>
+<div class="meta"><span class="price"><span data-ko="포함">Included</span><small data-ko="모든 주문에 포함">with every order</small></span><button class="btn btn-black btn-sm" type="button" data-order data-ko="주문하기">Order</button></div></article>
 </div></div></section>
+
+<section id="reseller" style="padding-top:8px"><div class="wrap"><div class="band">
+<span class="eyebrow" data-ko="재판매자를 위해 설계">Built for resellers</span>
+<h2 data-ko="앞에는 고객 브랜드, 뒤에는 저희 팀.">Your brand in front. Our team behind it.</h2>
+<p class="sub" data-ko="고객 이름으로 주문하고, 모든 배치와 초안을 승인하고, 로고만 표시된 보고서를 그대로 전달하세요. 도매가는 주문마다 건강한 마진이 남도록 설계됐습니다.">Order under your own name, approve every placement and draft, and forward reports that carry only your logo. Wholesale pricing leaves healthy margin on every order.</p>
+<div class="stats">
+<div class="stat"><b>2–90</b><span data-ko="서비스별 납품 기간(일), 카드에 표시">day delivery windows, shown on every card</span></div>
+<div class="stat"><b>100%</b><span data-ko="화이트라벨 보고서, 저희 이름 없음">white-label reporting, our name nowhere</span></div>
+<div class="stat"><b>5</b><span data-ko="하나의 카탈로그에 5개 카테고리">service categories in one catalog</span></div>
+<div class="stat"><b data-ko="고정">Fixed</b><span data-ko="고정 도매가, 예상 밖 비용 없음">wholesale prices, no surprises</span></div>
+</div></div></div></section>
+
 <section id="guide"><div class="wrap">
-<div class="eyebrow" data-ko="주문 방법">How ordering works</div><h2 data-ko="주문부터 재판매까지 세 단계">Three steps from order to resale</h2>
-<div class="grid"><article class="card" tabindex="0" data-dt="1. Choose a service" data-dtk="1. 서비스 선택" data-db="Pick from the catalog, set quantities and target pages. Every card shows price and timeline before you order." data-dbk="카탈로그에서 수량과 대상 페이지를 정하세요. 모든 카드에 가격과 기간이 먼저 표시됩니다."><h3 data-ko="1. 서비스 선택">1. Choose a service</h3><p data-ko="카탈로그에서 수량과 대상 페이지를 정하세요. 모든 카드에 가격과 기간이 먼저 표시됩니다.">Pick from the catalog, set quantities and target pages. Every card shows price and timeline before you order.</p></article><article class="card" tabindex="0" data-dt="2. We deliver quietly" data-dtk="2. 조용한 납품" data-db="Production runs under your brand. You approve placements and drafts before anything goes live." data-dbk="모든 제작은 고객 브랜드로 진행됩니다. 게시 전 배치와 초안을 승인합니다."><h3 data-ko="2. 조용한 납품">2. We deliver quietly</h3><p data-ko="모든 제작은 고객 브랜드로 진행됩니다. 게시 전 배치와 초안을 승인합니다.">Production runs under your brand. You approve placements and drafts before anything goes live.</p></article><article class="card" tabindex="0" data-dt="3. Resell with margin" data-dtk="3. 마진을 붙여 재판매" data-db="Fixed wholesale pricing leaves room for your margin. Reports arrive ready to forward." data-dbk="고정 도매가라 마진 공간이 남습니다. 보고서는 바로 전달할 수 있게 도착합니다."><h3 data-ko="3. 마진을 붙여 재판매">3. Resell with margin</h3><p data-ko="고정 도매가라 마진 공간이 남습니다. 보고서는 바로 전달할 수 있게 도착합니다.">Fixed wholesale pricing leaves room for your margin. Reports arrive ready to forward.</p></article></div></div></section>
-<section id="pricing"><div class="wrap">
-<div class="eyebrow" data-ko="재판매 요금">Reseller pricing</div><h2 data-ko="꾸준한 물량을 위한 월 플랜">Monthly plans for steady volume</h2>
-<p data-ko="크레딧은 모든 카테고리에 사용할 수 있고, 미사용분은 60일 이월됩니다.">Credits can be spent across any category. Unused credits roll over for 60 days.</p>
-<div class="grid"><article class="plan"><h3 data-ko="스타터">Starter</h3><div class="big">$490<small data-ko="/월" style="font-size:16px"> /month</small></div><ul><li data-ko="월 서비스 크레딧 10개">10 service credits monthly</li><li data-ko="화이트라벨 고객 보고서">White-label client reports</li><li data-ko="이메일 지원">Email support</li><li data-ko="재판매 마진 가격">Reseller margin pricing</li></ul><button class="pay" data-plan="0" data-ko="스타터 선택">Choose Starter</button></article><article class="plan mid"><span class="badge" data-ko="가장 인기">Most popular</span><h3 data-ko="에이전시">Agency</h3><div class="big">$990<small data-ko="/월" style="font-size:16px"> /month</small></div><ul><li data-ko="월 서비스 크레딧 25개">25 service credits monthly</li><li data-ko="우선 납품 대기열">Priority delivery queue</li><li data-ko="Slack 지원 채널">Slack support channel</li><li data-ko="분기 계정 리뷰">Quarterly account review</li></ul><button class="pay" data-plan="1" data-ko="에이전시 선택">Choose Agency</button></article><article class="plan"><h3 data-ko="스케일">Scale</h3><div class="big">$1,990<small data-ko="/월" style="font-size:16px"> /month</small></div><ul><li data-ko="월 서비스 크레딧 60개">60 service credits monthly</li><li data-ko="전담 계정 매니저">Dedicated account manager</li><li data-ko="맞춤 보고서 템플릿">Custom report templates</li><li data-ko="볼륨 단가 보호">Volume rate protection</li></ul><button class="pay" data-plan="2" data-ko="스케일 선택">Choose Scale</button></article></div>
-<div id="compare" style="margin-top:34px"><h3 data-ko="플랜 비교">Compare plans</h3>
-<div class="tscroll"><table><tr><th data-ko="항목">Feature</th><th data-ko="스타터 $490">Starter $490</th><th data-ko="에이전시 $990">Agency $990</th><th data-ko="스케일 $1,990">Scale $1,990</th></tr><tr><td data-ko="월 크레딧"><b>Monthly credits</b></td><td data-ko="10개">10</td><td data-ko="25개">25</td><td data-ko="60개">60</td></tr><tr><td data-ko="납품 대기열"><b>Delivery queue</b></td><td data-ko="표준">Standard</td><td data-ko="우선">Priority</td><td data-ko="우선 + 매니저">Priority + manager</td></tr><tr><td data-ko="보고서"><b>Reporting</b></td><td data-ko="화이트라벨 PDF">White-label PDF</td><td data-ko="화이트라벨 PDF">White-label PDF</td><td data-ko="맞춤 템플릿">Custom templates</td></tr><tr><td data-ko="지원"><b>Support</b></td><td data-ko="이메일">Email</td><td data-ko="Slack">Slack</td><td data-ko="전담 매니저">Dedicated manager</td></tr></table></div></div>
+<span class="eyebrow" data-ko="주문 방법">How ordering works</span>
+<h2 data-ko="주문부터 재판매까지, 세 단계면 됩니다.">Three steps from order to resale.</h2>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3 data-ko="서비스 선택">Choose a service</h3><p data-ko="카탈로그에서 수량과 대상 페이지를 정하세요. 모든 카드에 가격과 기간이 먼저 표시되므로 고객에게 바로 견적을 낼 수 있습니다.">Pick from the catalog, set quantities and target pages. Every card shows price and timeline first, so you can quote clients straight away.</p></div>
+<div class="step"><div class="num">2</div><h3 data-ko="조용한 납품">We deliver quietly</h3><p data-ko="모든 제작은 고객 브랜드로 진행됩니다. 게시 전에 대상 매체와 초안을 공유해 승인을 받으므로 품질은 직접 통제합니다.">Production runs under your brand. Target publications and drafts are shared for approval before anything goes live.</p></div>
+<div class="step"><div class="num">3</div><h3 data-ko="마진을 붙여 재판매">Resell with margin</h3><p data-ko="고정 도매가라 마진 공간이 남습니다. 보고서는 고객 로고만 표시된 채 바로 전달할 수 있게 도착합니다.">Fixed wholesale pricing leaves room for your margin. Reports arrive ready to forward, carrying only your logo.</p></div>
+</div></div></section>
+
+<section id="pricing" style="background:#fafafa"><div class="wrap">
+<span class="eyebrow" data-ko="재판매 요금">Reseller pricing</span>
+<h2 data-ko="꾸준한 물량을 위한 월 플랜.">Monthly plans for steady volume.</h2>
+<p class="sub" data-ko="크레딧은 모든 카테고리에 사용할 수 있고, 미사용분은 60일 이월됩니다. 플랜을 선택하면 주문 팝업이 열리고, 결제는 Polar 보안 페이지에서 완료합니다.">Credits spend across any category and roll over for 60 days. Choose a plan to open the order popup; payment finishes on the secure Polar checkout.</p>
+<div class="plans">
+<article class="plan"><h3 data-ko="스타터">Starter</h3><div class="big">$490<small data-ko=" /월"> /month</small></div>
+<ul><li data-ko="월 서비스 크레딧 10개">10 service credits monthly</li><li data-ko="화이트라벨 고객 보고서">White-label client reports</li><li data-ko="이메일 지원">Email support</li><li data-ko="재판매 마진 가격">Reseller margin pricing</li></ul>
+<button class="btn btn-ghost" type="button" data-plan="0" data-ko="스타터 선택">Choose Starter</button></article>
+<article class="plan mid"><span class="badge" data-ko="가장 인기">Most popular</span><h3 data-ko="에이전시">Agency</h3><div class="big">$990<small data-ko=" /월"> /month</small></div>
+<ul><li data-ko="월 서비스 크레딧 25개">25 service credits monthly</li><li data-ko="우선 납품 대기열">Priority delivery queue</li><li data-ko="Slack 지원 채널">Slack support channel</li><li data-ko="분기 계정 리뷰">Quarterly account review</li></ul>
+<button class="btn btn-orange" type="button" data-plan="1" data-ko="에이전시 선택">Choose Agency</button></article>
+<article class="plan"><h3 data-ko="스케일">Scale</h3><div class="big">$1,990<small data-ko=" /월"> /month</small></div>
+<ul><li data-ko="월 서비스 크레딧 60개">60 service credits monthly</li><li data-ko="전담 계정 매니저">Dedicated account manager</li><li data-ko="맞춤 보고서 템플릿">Custom report templates</li><li data-ko="볼륨 단가 보호">Volume rate protection</li></ul>
+<button class="btn btn-ghost" type="button" data-plan="2" data-ko="스케일 선택">Choose Scale</button></article>
+</div>
+<div id="compare"><h3 style="margin-top:52px" data-ko="플랜 비교">Compare plans</h3>
+<div class="tscroll"><table>
+<tr><th data-ko="항목">Feature</th><th data-ko="스타터 $490">Starter $490</th><th data-ko="에이전시 $990">Agency $990</th><th data-ko="스케일 $1,990">Scale $1,990</th></tr>
+<tr><td><b data-ko="월 크레딧">Monthly credits</b></td><td data-ko="10개">10</td><td data-ko="25개">25</td><td data-ko="60개">60</td></tr>
+<tr><td><b data-ko="납품 대기열">Delivery queue</b></td><td data-ko="표준">Standard</td><td data-ko="우선">Priority</td><td data-ko="우선 + 매니저">Priority + manager</td></tr>
+<tr><td><b data-ko="보고서">Reporting</b></td><td data-ko="화이트라벨 PDF">White-label PDF</td><td data-ko="화이트라벨 PDF">White-label PDF</td><td data-ko="맞춤 템플릿">Custom templates</td></tr>
+<tr><td><b data-ko="지원">Support</b></td><td data-ko="이메일">Email</td><td>Slack</td><td data-ko="전담 매니저">Dedicated manager</td></tr>
+<tr><td><b data-ko="크레딧 이월">Credit rollover</b></td><td data-ko="60일">60 days</td><td data-ko="60일">60 days</td><td data-ko="60일">60 days</td></tr>
+</table></div></div>
 </div></section>
-<section id="faq"><div class="wrap"><h2 data-ko="자주 묻는 질문">Frequently asked questions</h2>
-<details><summary data-ko="고객이 제작 주체를 알 수 있나요?">Will my clients know you produced the work?</summary><p data-ko="아니요. 결과물과 보고서에는 고객 브랜드만 표시됩니다.">No. Deliverables and reports carry your branding only.</p></details>
-<details><summary data-ko="납품 기간은 어떻게 계산되나요?">How is delivery time calculated?</summary><p data-ko="각 서비스 카드에 기간이 표시됩니다. 브리프와 대상 페이지 승인 시점부터 계산됩니다.">Each service card shows its window. The clock starts when your brief and target pages are approved.</p></details>
-<details><summary data-ko="배치를 먼저 승인할 수 있나요?">Can I approve placements first?</summary><p data-ko="네. 게시 전에 대상 매체와 초안을 공유해 승인을 받습니다.">Yes. Target publications and drafts are shared for approval before anything is published.</p></details>
-<details><summary data-ko="결제는 어떻게 하나요?">How does payment work?</summary><p data-ko="플랜을 선택하고 Polar 보안 결제에서 완료하세요. 카드 정보는 이 페이지에 입력되지 않습니다.">Choose a plan and finish on the secure Polar checkout. Card details never touch this page.</p></details>
-</div></section></main><footer><div class="wrap"><div class="fgrid"><div><div class="logo" style="color:#fff">ResellRank<span>.</span></div><p data-ko="독립 운영되는 오리지널 서비스입니다. 순위·인용·수익 결과는 보장하지 않으며, 합의된 작업·측정·보고를 보장합니다.">An original, independently operated service. No ranking, citation or revenue outcome is guaranteed; we guarantee the agreed work, measurement and reporting.</p><p class="small" data-ko="가격은 USD입니다. 카드 정보는 Polar 보안 결제 페이지에서만 입력합니다.">Prices in USD. Card details are entered only on the secure Polar checkout.</p></div><div><h4 data-ko="서비스">Services</h4><a href="#services" data-ko="링크 빌딩">Link Building</a><a href="#services" data-ko="디지털 PR">Digital PR</a><a href="#services" data-ko="답변 노출">Answer Visibility</a><a href="#services" data-ko="로컬 검색">Local Search</a><a href="#services" data-ko="콘텐츠 작성">Content Writing</a></div><div><h4 data-ko="회사">Company</h4><a href="#reseller" data-ko="재판매 프로그램">Reseller program</a><a href="#guide" data-ko="주문 방법">How ordering works</a><a href="#faq" data-ko="자주 묻는 질문">FAQ</a></div><div><h4 data-ko="요금">Pricing</h4><a href="#pricing" data-ko="월 플랜">Monthly plans</a><a href="#compare" data-ko="플랜 비교">Compare plans</a><a href="#faq" data-ko="결제 FAQ">Billing FAQ</a></div></div><p class="small">© 2026 ResellRank Studio</p></div></footer>
-<div class="modal" id="detail" role="dialog" aria-modal="true"><div class="box"><button class="close" data-close>×</button>
-<h3 id="d-title"></h3><p id="d-body"></p><button class="pay" data-open="checkout" data-ko="시작하기">Get Started</button></div></div>
-<div class="modal" id="checkout" role="dialog" aria-modal="true"><div class="box"><button class="close" data-close>×</button>
-<h3 data-ko="주문 시작">Start your order</h3>
-<p data-ko="확인 메일을 받을 정보를 입력하세요. 결제는 Polar 보안 페이지에서 완료하며, 여기서는 카드 정보를 받지 않습니다.">Tell us where to send the confirmation. You will finish payment on the secure Polar checkout — no card details are collected here.</p>
+
+<section id="faq"><div class="wrap">
+<span class="eyebrow">FAQ</span>
+<h2 data-ko="자주 묻는 질문">Frequently asked questions</h2>
+<details><summary data-ko="고객이 제작 주체를 알 수 있나요?">Will my clients know you produced the work?</summary><p data-ko="아니요. 결과물과 보고서에는 고객 브랜드만 표시되며, 저희 이름은 어디에도 나타나지 않습니다.">No. Deliverables and reports carry your branding only — our name appears nowhere.</p></details>
+<details><summary data-ko="납품 기간은 어떻게 계산되나요?">How is delivery time calculated?</summary><p data-ko="각 서비스 카드에 기간이 표시됩니다. 브리프와 대상 페이지가 승인된 시점부터 계산되며, 콘텐츠는 2일부터 디지털 PR은 최대 90일까지 걸립니다.">Each card shows its window, counted from when your brief and target pages are approved — from 2 days for content up to 90 days for digital PR.</p></details>
+<details><summary data-ko="배치를 먼저 승인할 수 있나요?">Can I approve placements first?</summary><p data-ko="네. 게시 전에 대상 매체와 초안을 공유해 승인을 받습니다. 승인 없이는 아무것도 게시되지 않습니다.">Yes. Target publications and drafts are shared for approval first. Nothing is published without your sign-off.</p></details>
+<details><summary data-ko="결제는 어떻게 하나요?">How does payment work?</summary><p data-ko="플랜을 선택하고 주문 팝업에서 정보를 입력한 뒤 Polar 보안 결제에서 완료하세요. 카드 정보는 이 페이지에 입력되지 않습니다.">Choose a plan, fill in the order popup, and finish on the secure Polar checkout. Card details never touch this page.</p></details>
+<details><summary data-ko="결과가 보장되나요?">Are results guaranteed?</summary><p data-ko="순위·인용·수익 결과는 보장하지 않습니다. 합의된 작업, 측정, 보고를 보장하며, 모든 배치는 실제 URL로 확인할 수 있습니다.">Ranking, citation and revenue outcomes are not guaranteed. We guarantee the agreed work, measurement and reporting, with every placement verifiable by live URL.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="cta"><div>
+<h2 data-ko="오늘부터 재판매를 시작하세요.">Start reselling today.</h2>
+<p data-ko="플랜을 고르고 첫 주문을 넣으면, 나머지는 저희가 조용히 처리합니다.">Pick a plan, place your first order, and we handle the rest quietly.</p></div>
+<button class="btn btn-black" type="button" data-open="checkout" data-ko="시작하기">Get Started</button>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="#top">ResellRank<i>.</i><small>Studio</small></a>
+<p style="margin-top:16px" data-ko="독립 운영되는 오리지널 서비스입니다. 순위·인용·수익 결과는 보장하지 않으며, 합의된 작업·측정·보고를 보장합니다.">An original, independently operated service. No ranking, citation or revenue outcome is guaranteed; we guarantee the agreed work, measurement and reporting.</p>
+<p class="small" data-ko="가격은 USD입니다. 카드 정보는 Polar 보안 결제 페이지에서만 입력합니다.">Prices in USD. Card details are entered only on the secure Polar checkout.</p></div>
+<div><h4 data-ko="서비스">Services</h4><a href="#services" data-ko="링크 빌딩">Link Building</a><a href="#services" data-ko="디지털 PR">Digital PR</a><a href="#services" data-ko="답변 노출">Answer Visibility</a><a href="#services" data-ko="로컬 검색">Local Search</a><a href="#services" data-ko="콘텐츠 작성">Content Writing</a></div>
+<div><h4 data-ko="회사">Company</h4><a href="#reseller" data-ko="재판매 프로그램">Reseller program</a><a href="#guide" data-ko="주문 방법">How ordering works</a><a href="#faq" data-ko="자주 묻는 질문">FAQ</a></div>
+<div><h4 data-ko="요금">Pricing</h4><a href="#pricing" data-ko="월 플랜">Monthly plans</a><a href="#compare" data-ko="플랜 비교">Compare plans</a><a href="#faq" data-ko="결제 FAQ">Billing FAQ</a></div>
+<div><h4 data-ko="시작하기">Get started</h4><a href="#services" data-ko="카탈로그 보기">Browse the catalog</a><a href="#pricing" data-ko="플랜 선택">Choose a plan</a><a href="#guide" data-ko="주문 방법">How it works</a></div>
+</div>
+<div class="fbot"><span class="small">© 2026 ResellRank Studio</span><span class="small" data-ko="화이트라벨 검색 서비스 · 에이전시와 팀을 위해">White-label search services · for agencies &amp; teams</span></div>
+</div></footer>
+
+<div class="modal" id="detail" role="dialog" aria-modal="true"><div class="box">
+<button class="close" type="button" data-close aria-label="Close">×</button>
+<span class="eyebrow" data-ko="서비스 상세">Service detail</span>
+<h3 id="d-title" style="font-size:28px"></h3><p id="d-body" style="color:#555"></p>
+<p id="d-meta" style="font-weight:900"></p>
+<button class="btn btn-orange" type="button" data-open="checkout" data-ko="이 서비스 주문하기">Order this service</button>
+</div></div>
+
+<div class="modal" id="checkout" role="dialog" aria-modal="true"><div class="box">
+<button class="close" type="button" data-close aria-label="Close">×</button>
+<h3 style="font-size:26px" data-ko="주문 시작">Start your order</h3>
+<p style="color:#555" data-ko="확인 메일을 받을 정보를 입력하세요. 결제는 Polar 보안 페이지에서 완료하며, 여기서는 카드 정보를 받지 않습니다.">Tell us where to send the confirmation. You will finish payment on the secure Polar checkout — no card details are collected here.</p>
 <form id="order">
 <label data-ko="회사명">Company</label><input name="company" required data-ko-ph="회사명" placeholder="Company name">
 <label data-ko="담당자">Contact person</label><input name="person" required data-ko-ph="담당자 이름" placeholder="Your name">
 <label data-ko="업무 이메일">Work email</label><input name="email" type="email" required placeholder="you@company.com">
 <label data-ko="웹사이트">Website</label><input name="website" data-ko-ph="https://…" placeholder="https://…">
-<label data-ko="플랜 선택">Choose a plan</label><select name="plan" id="planSel"><option value="https://buy.polar.sh/polar_cl_kbWVSBl18Hibia6PYzfIEtc01iyHowqtAqrbc28DeLi" data-ko="스타터 — $490">Starter — $490</option><option value="https://buy.polar.sh/polar_cl_AJapJrI3zXwuuk488hBDDlrQ7fZON0WwIm3s61nX0Mw" data-ko="에이전시 — $990">Agency — $990</option><option value="https://buy.polar.sh/polar_cl_9qy01hizDCFftVtgZuSS5zQ6GzBToxBt9xmOG3Y3y32" data-ko="스케일 — $1,990">Scale — $1,990</option></select>
+<label data-ko="플랜 선택">Choose a plan</label><select name="plan" id="planSel">
+<option value="https://buy.polar.sh/polar_cl_kbWVSBl18Hibia6PYzfIEtc01iyHowqtAqrbc28DeLi" data-ko="스타터 — $490/월">Starter — $490/month</option>
+<option value="https://buy.polar.sh/polar_cl_AJapJrI3zXwuuk488hBDDlrQ7fZON0WwIm3s61nX0Mw" data-ko="에이전시 — $990/월">Agency — $990/month</option>
+<option value="https://buy.polar.sh/polar_cl_9qy01hizDCFftVtgZuSS5zQ6GzBToxBt9xmOG3Y3y32" data-ko="스케일 — $1,990/월">Scale — $1,990/month</option></select>
 <label data-ko="메모">Notes</label><textarea name="notes" rows="3" data-ko-ph="목표나 질문을 적어주세요" placeholder="Goals or questions"></textarea>
-<button class="pay" type="submit" style="width:100%" data-ko="안전 결제로 계속">Continue to secure checkout</button>
+<button class="btn btn-orange" type="submit" style="width:100%" data-ko="안전 결제로 계속">Continue to secure checkout</button>
 </form></div></div>
+
 <script>
 let KO=false;
 const langBtn=document.getElementById('lang');
 function setLang(ko){KO=ko;document.documentElement.lang=ko?'ko':'en';
- document.querySelectorAll('[data-ko]').forEach(el=>{if(!el.dataset.en)el.dataset.en=el.textContent;el.textContent=ko?el.dataset.ko:el.dataset.en;});
- document.querySelectorAll('[data-ko-ph]').forEach(el=>{if(!el.dataset.enPh)el.dataset.enPh=el.placeholder;el.placeholder=ko?el.dataset.koPh:el.dataset.enPh;});
+ document.querySelectorAll('[data-ko]').forEach(function(el){if(!el.dataset.en)el.dataset.en=el.textContent;el.textContent=ko?el.dataset.ko:el.dataset.en;});
+ document.querySelectorAll('[data-ko-ph]').forEach(function(el){if(!el.dataset.enPh)el.dataset.enPh=el.placeholder;el.placeholder=ko?el.dataset.koPh:el.dataset.enPh;});
  langBtn.textContent=ko?'KOR | ENG':'ENG | KOR';}
-langBtn.onclick=()=>setLang(!KO);
+langBtn.addEventListener('click',function(){setLang(!KO);});
 const burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
-burger.onclick=()=>{const o=mnav.classList.toggle('open');burger.setAttribute('aria-expanded',o);};
-mnav.querySelectorAll('a').forEach(a=>a.onclick=()=>{mnav.classList.remove('open');burger.setAttribute('aria-expanded','false');});
-function openM(id){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));document.getElementById(id).classList.add('open');}
-function closeM(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));}
-document.querySelectorAll('[data-scroll]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.scroll).scrollIntoView({behavior:'smooth'}));
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openM(b.dataset.open));
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeM);
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',ev=>{if(ev.target===m)closeM();}));
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeM();});
-document.querySelectorAll('[data-dt]').forEach(c=>{const show=()=>{document.getElementById('d-title').textContent=KO?c.dataset.dtk:c.dataset.dt;
- document.getElementById('d-body').textContent=KO?c.dataset.dbk:c.dataset.db;openM('detail');};
- c.addEventListener('click',show);c.addEventListener('keydown',ev=>{if(ev.key==='Enter')show();});});
+burger.addEventListener('click',function(){const o=mnav.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
+mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mnav.classList.remove('open');burger.setAttribute('aria-expanded','false');});});
+function closeDropdowns(){document.querySelectorAll('.dd.open').forEach(function(d){d.classList.remove('open');d.querySelector('.dd-btn').setAttribute('aria-expanded','false');});}
+document.querySelectorAll('.dd').forEach(function(dd){
+ const btn=dd.querySelector('.dd-btn');
+ btn.addEventListener('click',function(ev){ev.stopPropagation();const was=dd.classList.contains('open');closeDropdowns();if(!was){dd.classList.add('open');btn.setAttribute('aria-expanded','true');}});
+ dd.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){closeDropdowns();});});});
+document.addEventListener('click',function(ev){if(!ev.target.closest('.dd'))closeDropdowns();});
+function openM(id){document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('open');});document.getElementById(id).classList.add('open');}
+function closeM(){document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('open');});}
+document.querySelectorAll('[data-scroll]').forEach(function(b){b.addEventListener('click',function(){document.getElementById(b.dataset.scroll).scrollIntoView({behavior:'smooth'});});});
+document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){openM(b.dataset.open);});});
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeM);});
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(ev){if(ev.target===m)closeM();});});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){closeM();closeDropdowns();}});
+document.querySelectorAll('#pills .pill').forEach(function(pill){pill.addEventListener('click',function(){
+ document.querySelectorAll('#pills .pill').forEach(function(p){p.classList.remove('active');});pill.classList.add('active');
+ const f=pill.dataset.filter;
+ document.querySelectorAll('#cards .card').forEach(function(c){c.classList.toggle('hidden-card',f!=='all'&&c.dataset.cat!==f);});});});
+document.querySelectorAll('[data-dt]').forEach(function(c){
+ const show=function(){document.getElementById('d-title').textContent=KO?c.dataset.dtk:c.dataset.dt;
+  document.getElementById('d-body').textContent=KO?c.dataset.dbk:c.dataset.db;
+  const meta=c.querySelector('.meta .price');document.getElementById('d-meta').textContent=meta?meta.textContent.trim():'';
+  openM('detail');};
+ c.addEventListener('click',show);
+ c.addEventListener('keydown',function(ev){if(ev.key==='Enter')show();});
+ const ob=c.querySelector('[data-order]');
+ if(ob)ob.addEventListener('click',function(ev){ev.stopPropagation();openM('checkout');});});
 const planSel=document.getElementById('planSel');
-document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{planSel.selectedIndex=+b.dataset.plan;openM('checkout');});
-document.getElementById('order').addEventListener('submit',ev=>{ev.preventDefault();
+document.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){planSel.selectedIndex=+b.dataset.plan;openM('checkout');});});
+document.getElementById('order').addEventListener('submit',function(ev){ev.preventDefault();
  const url=planSel.value;const data=Object.fromEntries(new FormData(ev.target));
  try{sessionStorage.setItem('orderRequest',JSON.stringify(data));}catch(e){}
- if(url&&url.includes('buy.polar.sh'))window.location.href=url;});
+ if(url&&url.indexOf('buy.polar.sh')>-1)window.location.href=url;});
 </script></body></html>
